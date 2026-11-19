@@ -9,7 +9,7 @@ def main():
         if choice=="1" or choice=="Flight kinematics":
             flight_Kinematics()
         elif choice=="2" or choice=="Projectile motion":
-            print("PLACEHOLDER")
+            projectile_Motion()
         elif choice=="3" or choice=="Aerodynamic calculations":
             print("PLACEHOLDER2")
         elif choice=="4" or choice=="Compare flight calculations":
@@ -26,7 +26,7 @@ def flight_Kinematics():
     valid_variables={}
     running=True
     while running:
-        choice=str.lower(input("Please select a variable: "))
+        choice=str.lower(input("Please select known a variable: "))
         if choice=="1" or choice=="u":
             variable="u"
         elif choice=="2" or choice=="v":
@@ -188,4 +188,38 @@ def flight_Kinematics():
             print("No valid real solution for these values")
     else:
         print("This combination is not currently supported")
+def projectile_Motion():
+    print("\nProjectile motion selected\n1. Initial velocity (u)\n2. Launch angle (theta)\n3. Flight time (T)\n4. Maximum height (H)\n5. Horizontal range (s)")
+    valid_variables={}
+    running=True
+    while running:
+        choice=str.lower(input("Please seclect a known variable"))
+        if choice=="1" or choice=="u":
+            variable="u"
+        elif choice=="2" or choice=="theta" or choice=="θ" or choice=="Θ":
+            variable="theta"
+        elif choice=="3" or choice=="t":
+            variable="T"
+        elif choice=="4" or choice=="h":
+            variable="H"
+        elif choice=="5" or choice=="s":
+            variable="S"
+        else:
+            print("Invalid option, please try again")
+            continue
+        if variable in valid_variables:
+            print("Variable already selected")
+        else:
+            while True:
+                try:
+                    value=float(input("Enter the value: "))
+                    break
+                except ValueError:
+                    print("Invalid input, please enter a number")
+            valid_variables[variable]=value
+
+        if len(valid_variables)==2:
+            running=False
+
+    print("\nKnown variables:", valid_variables)
 main()
