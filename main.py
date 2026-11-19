@@ -26,7 +26,7 @@ def flight_Kinematics():
     valid_variables={}
     running=True
     while running:
-        choice=str.lower(input("Please select known a variable: "))
+        choice=str.lower(input("Please select a variable: "))
         if choice=="1" or choice=="u":
             variable="u"
         elif choice=="2" or choice=="v":
@@ -188,25 +188,28 @@ def flight_Kinematics():
             print("No valid real solution for these values")
     else:
         print("This combination is not currently supported")
+
 def projectile_Motion():
-    print("\nProjectile motion selected\n1. Initial velocity (u)\n2. Launch angle (theta)\n3. Flight time (T)\n4. Maximum height (H)\n5. Horizontal range (s)")
+    print("\nProjectile motion selected")
+    print("\n1. Initial velocity (u)\n2. Launch angle (theta)\n3. Flight time (T)\n4. Maximum height (H)\n5. Horizontal range (s)")
     valid_variables={}
     running=True
     while running:
-        choice=str.lower(input("Please seclect a known variable"))
+        choice=str.lower(input("Please select a known variable: "))
         if choice=="1" or choice=="u":
             variable="u"
-        elif choice=="2" or choice=="theta" or choice=="θ" or choice=="Θ":
+        elif choice=="2" or choice=="theta" or choice=="θ":
             variable="theta"
         elif choice=="3" or choice=="t":
             variable="T"
         elif choice=="4" or choice=="h":
             variable="H"
         elif choice=="5" or choice=="s":
-            variable="S"
+            variable="s"
         else:
-            print("Invalid option, please try again")
+            print("Invalid option, please choose an appropriate option")
             continue
+
         if variable in valid_variables:
             print("Variable already selected")
         else:
@@ -222,4 +225,179 @@ def projectile_Motion():
             running=False
 
     print("\nKnown variables:", valid_variables)
+    print("\nCalculating missing variables...")
+
+    g=9.81
+
+    if "u" in valid_variables and "theta" in valid_variables:
+        u=valid_variables["u"]
+        theta=math.radians(valid_variables["theta"])
+
+        T=(2*u*math.sin(theta))/g
+        H=(u**2*(math.sin(theta)**2))/(2*g)
+        s=(u**2*math.sin(2*theta))/g
+
+        print("\nRESULTS")
+        print("Flight time:", T, "seconds")
+        print("Maximum height:", H, "m")
+        print("Horizontal range:", s, "m")
+
+    elif "u" in valid_variables and "T" in valid_variables:
+        u=valid_variables["u"]
+        T=valid_variables["T"]
+
+        if u>0 and T>0 and (g*T)/(2*u)<=1:
+            theta=math.asin((g*T)/(2*u))
+            H=(g*T**2)/8
+            s=u*math.cos(theta)*T
+
+            print("\nRESULTS")
+            print("Launch angle:", math.degrees(theta), "degrees")
+            print("Maximum height:", H, "m")
+            print("Horizontal range:", s, "m")
+        else:
+            print("No valid solution for these values")
+
+    elif "u" in valid_variables and "H" in valid_variables:
+        u=valid_variables["u"]
+        H=valid_variables["H"]
+
+        if u>0 and H>=0 and (2*g*H)/(u**2)<=1:
+            theta=math.asin(math.sqrt((2*g*H)/(u**2)))
+            T=(2*u*math.sin(theta))/g
+            s=(u**2*math.sin(2*theta))/g
+
+            print("\nRESULTS")
+            print("Launch angle:", math.degrees(theta), "degrees")
+            print("Flight time:", T, "seconds")
+            print("Horizontal range:", s, "m")
+        else:
+            print("No valid solution for these values")
+
+    elif "u" in valid_variables and "s" in valid_variables:
+        u=valid_variables["u"]
+        s=valid_variables["s"]
+
+        if u>0 and s>=0 and (g*s)/(u**2)<=1:
+            theta1=0.5*math.asin((g*s)/(u**2))
+            theta2=(math.pi/2)-theta1
+
+            T1=(2*u*math.sin(theta1))/g
+            H1=(u**2*(math.sin(theta1)**2))/(2*g)
+
+            print("\nSOLUTION 1")
+            print("Launch angle:", math.degrees(theta1), "degrees")
+            print("Flight time:", T1, "seconds")
+            print("Maximum height:", H1, "m")
+
+            if theta1!=theta2:
+                T2=(2*u*math.sin(theta2))/g
+                H2=(u**2*(math.sin(theta2)**2))/(2*g)
+
+                print("\nSOLUTION 2")
+                print("Launch angle:", math.degrees(theta2), "degrees")
+                print("Flight time:", T2, "seconds")
+                print("Maximum height:", H2, "m")
+        else:
+            print("No valid solution for these values")
+
+    elif "theta" in valid_variables and "T" in valid_variables:
+        theta=math.radians(valid_variables["theta"])
+        T=valid_variables["T"]
+
+        if 0<theta<=math.pi/2 and T>0:
+            u=(g*T)/(2*math.sin(theta))
+            H=(g*T**2)/8
+            s=u*math.cos(theta)*T
+
+            print("\nRESULTS")
+            print("Initial velocity:", u, "m/s")
+            print("Maximum height:", H, "m")
+            print("Horizontal range:", s, "m")
+        else:
+            print("No valid solution for these values")
+
+    elif "theta" in valid_variables and "H" in valid_variables:
+        theta=math.radians(valid_variables["theta"])
+        H=valid_variables["H"]
+
+        if 0<theta<=math.pi/2 and H>0:
+            u=math.sqrt((2*g*H)/(math.sin(theta)**2))
+            T=(2*u*math.sin(theta))/g
+            s=(u**2*math.sin(2*theta))/g
+
+            print("\nRESULTS")
+            print("Initial velocity:", u, "m/s")
+            print("Flight time:", T, "seconds")
+            print("Horizontal range:", s, "m")
+        else:
+            print("No valid solution for these values")
+
+    elif "theta" in valid_variables and "s" in valid_variables:
+        theta=math.radians(valid_variables["theta"])
+        s=valid_variables["s"]
+
+        if 0<theta<math.pi/2 and s>0:
+            u=math.sqrt((g*s)/math.sin(2*theta))
+            T=(2*u*math.sin(theta))/g
+            H=(u**2*(math.sin(theta)**2))/(2*g)
+
+            print("\nRESULTS")
+            print("Initial velocity:", u, "m/s")
+            print("Flight time:", T, "seconds")
+            print("Maximum height:", H, "m")
+        else:
+            print("No valid solution for these values")
+
+    elif "T" in valid_variables and "H" in valid_variables:
+        T=valid_variables["T"]
+        H=valid_variables["H"]
+
+        if T>0 and H>=0:
+            expected_H=(g*T**2)/8
+
+            if abs(H-expected_H)<0.000001:
+                print("Flight time and maximum height are consistent")
+                print("Initial velocity and launch angle cannot be uniquely calculated")
+                print("Horizontal range cannot be uniquely calculated")
+            else:
+                print("These values are not consistent with projectile motion")
+        else:
+            print("No valid solution for these values")
+
+    elif "T" in valid_variables and "s" in valid_variables:
+        T=valid_variables["T"]
+        s=valid_variables["s"]
+
+        if T>0 and s>=0:
+            horizontal_velocity=s/T
+            vertical_velocity=(g*T)/2
+
+            u=math.sqrt(horizontal_velocity**2+vertical_velocity**2)
+            theta=math.degrees(math.atan2(vertical_velocity,horizontal_velocity))
+            H=(g*T**2)/8
+
+            print("\nRESULTS")
+            print("Initial velocity:", u, "m/s")
+            print("Launch angle:", theta, "degrees")
+            print("Maximum height:", H, "m")
+        else:
+            print("No valid solution for these values")
+
+    elif "H" in valid_variables and "s" in valid_variables:
+        H=valid_variables["H"]
+        s=valid_variables["s"]
+
+        if H>0 and s>=0:
+            theta=math.atan2(4*H,s)
+            u=math.sqrt((2*g*H)/(math.sin(theta)**2))
+            T=(2*u*math.sin(theta))/g
+
+            print("\nRESULTS")
+            print("Initial velocity:", u, "m/s")
+            print("Launch angle:", math.degrees(theta), "degrees")
+            print("Flight time:", T, "seconds")
+        else:
+            print("No valid solution for these values")
+
 main()
