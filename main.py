@@ -11,7 +11,7 @@ def main():
         elif choice=="2" or choice=="Projectile motion":
             projectile_Motion()
         elif choice=="3" or choice=="Aerodynamic calculations":
-            print("PLACEHOLDER2")
+            aerodynamic_Calculations()
         elif choice=="4" or choice=="Compare flight calculations":
             print("PLACEHOLDER3")
         elif choice=="5" or choice=="Exit":
@@ -399,5 +399,83 @@ def projectile_Motion():
             print("Flight time:", T, "seconds")
         else:
             print("No valid solution for these values")
+
+
+def aerodynamic_Calculations():
+    print("\nAerodynamic calculations selected")
+    print("\n1. Air density")
+    print("\n2. Dynamic pressure")
+    print("\n3. Lift force")
+
+    choice=input("Please select a calculation: ")
+
+    if choice=="1":
+        print("\nAir density calculation")
+
+        while True:
+            try:
+                pressure=float(input("Enter air pressure (kPa): "))
+                temperature=float(input("Enter air temperature (C): "))
+
+                if pressure>0 and temperature>-273.15:
+                    break
+                else:
+                    print("Values must be physically valid")
+            except ValueError:
+                print("Invalid input, please enter a number")
+
+        R=287
+        temperature=temperature+273.15
+        density=(pressure*1000)/(R*temperature)
+
+        print("\nRESULTS")
+        print("Air density:", density, "kg/m^3")
+
+    elif choice=="2":
+        print("\nDynamic pressure calculation")
+
+        while True:
+            try:
+                density=float(input("Enter air density (kg/m^3): "))
+                velocity=float(input("Enter velocity (m/s): "))
+
+                if density>0 and velocity>=0:
+                    break
+                else:
+                    print("Density must be positive and velocity cannot be negative")
+            except ValueError:
+                print("Invalid input, please enter a number")
+
+        dynamic_pressure=0.5*density*velocity**2
+
+        print("\nRESULTS")
+        print("Dynamic pressure:", dynamic_pressure, "Pa")
+
+    elif choice=="3":
+        print("\nLift force calculation")
+
+        while True:
+            try:
+                density=float(input("Enter air density (kg/m^3): "))
+                velocity=float(input("Enter velocity (m/s): "))
+                area=float(input("Enter wing area (m^2): "))
+                lift_coefficient=float(input("Enter lift coefficient: "))
+
+                if density>0 and velocity>=0 and area>0 and lift_coefficient>=0:
+                    break
+                else:
+                    print("Please enter physically valid values")
+            except ValueError:
+                print("Invalid input, please enter a number")
+
+        dynamic_pressure=0.5*density*velocity**2
+        lift=dynamic_pressure*area*lift_coefficient
+
+        print("\nRESULTS")
+        print("Dynamic pressure:", dynamic_pressure, "Pa")
+        print("Lift force:", lift, "N")
+
+    else:
+        print("Invalid option, please try again")
 
 main()
