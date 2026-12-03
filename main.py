@@ -406,6 +406,8 @@ def aerodynamic_Calculations():
     print("\n1. Air density")
     print("\n2. Dynamic pressure")
     print("\n3. Lift force")
+    print("\n4. Drag force")
+    print("\n5. Drag coefficient calculator")
 
     choice=input("Please select a calculation: ")
 
@@ -474,6 +476,54 @@ def aerodynamic_Calculations():
         print("\nRESULTS")
         print("Dynamic pressure:", dynamic_pressure, "Pa")
         print("Lift force:", lift, "N")
+
+    elif choice=="4":
+        print("\nDrag force calculation")
+
+        while True:
+            try:
+                density=float(input("Enter air density (kg/m^3): "))
+                velocity=float(input("Enter velocity (m/s): "))
+                area=float(input("Enter wing area (m^2): "))
+                drag_coefficient=float(input("Enter drag coefficient: "))
+
+                if density>0 and velocity>=0 and area>0 and drag_coefficient>=0:
+                    break
+                else:
+                    print("Please enter physically valid values")
+            except ValueError:
+                print("Invalid input, please enter a number")
+
+        dynamic_pressure=0.5*density*velocity**2
+        drag=dynamic_pressure*area*drag_coefficient
+
+        print("\nRESULTS")
+        print("Dynamic pressure:", dynamic_pressure, "Pa")
+        print("Drag force:", drag, "N")
+        
+    elif choice=="5":
+        print("\nDrag coefficient calculation")
+
+        while True:
+            try:
+                density=float(input("Enter air density (kg/m^3): "))
+                velocity=float(input("Enter velocity (m/s): "))
+                area=float(input("Enter wing area (m^2): "))
+                drag=float(input("Enter drag force (N): "))
+
+                if density>0 and velocity>0 and area>0 and drag>=0:
+                    break
+                else:
+                    print("Please enter physically valid values")
+            except ValueError:
+                print("Invalid input, please enter a number")
+
+        dynamic_pressure=0.5*density*velocity**2
+        drag_coefficient=drag/(dynamic_pressure*area)
+
+        print("\nRESULTS")
+        print("Dynamic pressure:", dynamic_pressure, "Pa")
+        print("Drag coefficient:", drag_coefficient)
 
     else:
         print("Invalid option, please try again")
