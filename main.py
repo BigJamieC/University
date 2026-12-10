@@ -13,7 +13,7 @@ def main():
         elif choice=="3" or choice=="Aerodynamic calculations":
             aerodynamic_Calculations()
         elif choice=="4" or choice=="Compare flight calculations":
-            print("PLACEHOLDER3")
+            compare_Flight_Calculations()
         elif choice=="5" or choice=="Exit":
             print("Thanks for using the calculator")
             running=False
@@ -403,11 +403,11 @@ def projectile_Motion():
 
 def aerodynamic_Calculations():
     print("\nAerodynamic calculations selected")
-    print("\n1. Air density")
-    print("\n2. Dynamic pressure")
-    print("\n3. Lift force")
-    print("\n4. Drag force")
-    print("\n5. Drag coefficient calculator")
+    print("1. Air density")
+    print("2. Dynamic pressure")
+    print("3. Lift force")
+    print("4. Drag force")
+    print("5. Drag coefficient calculator")
 
     choice=input("Please select a calculation: ")
 
@@ -527,5 +527,66 @@ def aerodynamic_Calculations():
 
     else:
         print("Invalid option, please try again")
+
+
+def compare_Flight_Calculations():
+    print("\nCompare flight calculations")
+
+    flights={}
+
+    for flight in ["Flight 1","Flight 2"]:
+        print("\n", flight)
+
+        while True:
+            try:
+                u=float(input("Enter initial velocity (m/s): "))
+                theta=float(input("Enter launch angle (degrees): "))
+
+                if u>0 and 0<theta<=90:
+                    break
+                else:
+                    print("Velocity must be positive and angle must be between 0 and 90 degrees")
+            except ValueError:
+                print("Invalid input, please enter a number")
+
+        theta=math.radians(theta)
+
+        T=(2*u*math.sin(theta))/9.81
+        H=(u**2*(math.sin(theta)**2))/(2*9.81)
+        s=(u**2*math.sin(2*theta))/9.81
+
+        flights[flight]={"u":u,"T":T,"H":H,"s":s}
+
+    print("\nFLIGHT COMPARISON")
+
+    for flight in flights:
+        print("\n", flight)
+        print("Initial velocity:", flights[flight]["u"], "m/s")
+        print("Flight time:", flights[flight]["T"], "seconds")
+        print("Maximum height:", flights[flight]["H"], "m")
+        print("Horizontal range:", flights[flight]["s"], "m")
+
+    print("\nCOMPARISON RESULTS")
+
+    if flights["Flight 1"]["T"]>flights["Flight 2"]["T"]:
+        print("Flight 1 has a longer flight time")
+    elif flights["Flight 2"]["T"]>flights["Flight 1"]["T"]:
+        print("Flight 2 has a longer flight time")
+    else:
+        print("Both flights have the same flight time")
+
+    if flights["Flight 1"]["H"]>flights["Flight 2"]["H"]:
+        print("Flight 1 reaches a greater maximum height")
+    elif flights["Flight 2"]["H"]>flights["Flight 1"]["H"]:
+        print("Flight 2 reaches a greater maximum height")
+    else:
+        print("Both flights reach the same maximum height")
+
+    if flights["Flight 1"]["s"]>flights["Flight 2"]["s"]:
+        print("Flight 1 has a greater horizontal range")
+    elif flights["Flight 2"]["s"]>flights["Flight 1"]["s"]:
+        print("Flight 2 has a greater horizontal range")
+    else:
+        print("Both flights have the same horizontal range")
 
 main()
