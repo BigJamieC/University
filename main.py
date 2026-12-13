@@ -534,6 +534,7 @@ def aerodynamic_Calculations():
 
 
 # calculates and compares the flight time, maximum height and range of two projectiles
+
 def compare_Flight_Calculations():
     print("\nCompare flight calculations")
 
@@ -554,13 +555,13 @@ def compare_Flight_Calculations():
             except ValueError:
                 print("Invalid input, please enter a number")
 
-        theta=math.radians(theta)  # converts the entered angle from degrees to radians
+        theta=math.radians(theta)
 
-        T=(2*u*math.sin(theta))/9.81  # calculates total flight time
-        H=(u**2*(math.sin(theta)**2))/(2*9.81)  # calculates maximum height
-        s=(u**2*math.sin(2*theta))/9.81  # calculates horizontal range
+        T=(2*u*math.sin(theta))/9.81
+        H=(u**2*(math.sin(theta)**2))/(2*9.81)
+        s=(u**2*math.sin(2*theta))/9.81
 
-        flights[flight]={"u":u,"T":T,"H":H,"s":s}  # saves the results so the two flights can be compared
+        flights[flight]={"u":u,"T":T,"H":H,"s":s}
 
     print("\nFLIGHT COMPARISON")
 
@@ -573,25 +574,29 @@ def compare_Flight_Calculations():
 
     print("\nCOMPARISON RESULTS")
 
-    if flights["Flight 1"]["T"]>flights["Flight 2"]["T"]:
-        print("Flight 1 has a longer flight time")
-    elif flights["Flight 2"]["T"]>flights["Flight 1"]["T"]:
-        print("Flight 2 has a longer flight time")
-    else:
+    # Compare flight times
+    if math.isclose(flights["Flight 1"]["T"], flights["Flight 2"]["T"], rel_tol=1e-9):
         print("Both flights have the same flight time")
-
-    if flights["Flight 1"]["H"]>flights["Flight 2"]["H"]:
-        print("Flight 1 reaches a greater maximum height")
-    elif flights["Flight 2"]["H"]>flights["Flight 1"]["H"]:
-        print("Flight 2 reaches a greater maximum height")
+    elif flights["Flight 1"]["T"] > flights["Flight 2"]["T"]:
+        print("Flight 1 has a longer flight time")
     else:
+        print("Flight 2 has a longer flight time")
+
+    # Compare maximum heights
+    if math.isclose(flights["Flight 1"]["H"], flights["Flight 2"]["H"], rel_tol=1e-9):
         print("Both flights reach the same maximum height")
-
-    if flights["Flight 1"]["s"]>flights["Flight 2"]["s"]:
-        print("Flight 1 has a greater horizontal range")
-    elif flights["Flight 2"]["s"]>flights["Flight 1"]["s"]:
-        print("Flight 2 has a greater horizontal range")
+    elif flights["Flight 1"]["H"] > flights["Flight 2"]["H"]:
+        print("Flight 1 reaches a greater maximum height")
     else:
+        print("Flight 2 reaches a greater maximum height")
+
+    # Compare horizontal ranges
+    if math.isclose(flights["Flight 1"]["s"], flights["Flight 2"]["s"], rel_tol=1e-9):
         print("Both flights have the same horizontal range")
+    elif flights["Flight 1"]["s"] > flights["Flight 2"]["s"]:
+        print("Flight 1 has a greater horizontal range")
+    else:
+        print("Flight 2 has a greater horizontal range")
+
 
 main()
