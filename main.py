@@ -1,6 +1,7 @@
 
 import math
 
+# main() displays the main menu and allows the user to choose their section that they want to use
 def main():
     running=True
     while running:
@@ -20,10 +21,11 @@ def main():
         else:
             print("Invalid option, please try again")
 
+# calculates the missing quantities using three known values from the constant-acceleration equations
 def flight_Kinematics():
     print("\nFlight kinematics selected")
     print("\n1. Initial velocity (u)\n2. Final velocity (v)\n3. Acceleration (a)\n4. Time (t)\n5. Displacement (s)")
-    valid_variables={}
+    valid_variables={}  # stores the variables entered by the user
     running=True
     while running:
         choice=str.lower(input("Please select a variable: "))
@@ -52,7 +54,7 @@ def flight_Kinematics():
                     print("Invalid input, please enter a number")
             valid_variables[variable]=value
 
-        if len(valid_variables)==3:
+        if len(valid_variables)==3:  # three known values are needed for the kinematics calculations, the fucntion checks to see if 3 have been inputted
             running=False
 
     print("\nKnown variables:", valid_variables)
@@ -62,8 +64,8 @@ def flight_Kinematics():
         u=valid_variables["u"]
         a=valid_variables["a"]
         t=valid_variables["t"]
-        v=u+(a*t)
-        s=(u*t)+(0.5*a*t**2)
+        v=u+(a*t)  # uses the first equation of motion to calculate final velocity
+        s=(u*t)+(0.5*a*t**2)  # calculates displacement using initial velocity, acceleration and time
         print("\nRESULTS")
         print("Final velocity:", v, "m/s")
         print("Displacement:", s, "m")
@@ -73,8 +75,8 @@ def flight_Kinematics():
         v=valid_variables["v"]
         t=valid_variables["t"]
         if t != 0:
-            a=(v-u)/t
-            s=((u+v)/2)*t
+            a=(v-u)/t  # rearranges the first equation of motion to find acceleration
+            s=((u+v)/2)*t  # displacement equals average velocity multiplied by time
             print("\nRESULTS")
             print("Acceleration:", a, "m/s^2")
             print("Displacement:", s, "m")
@@ -86,8 +88,8 @@ def flight_Kinematics():
         v=valid_variables["v"]
         a=valid_variables["a"]
         if a != 0:
-            t=(v-u)/a
-            s=((u+v)/2)*t
+            t=(v-u)/a  # rearranges the first equation of motion to find time
+            s=((u+v)/2)*t  # displacement equals average velocity multiplied by time
             print("\nRESULTS")
             print("Time:", t, "seconds")
             print("Displacement:", s, "m")
@@ -99,8 +101,8 @@ def flight_Kinematics():
         v=valid_variables["v"]
         s=valid_variables["s"]
         if u+v != 0:
-            a=(v**2-u**2)/(2*s) if s != 0 else None
-            t=(2*s)/(u+v)
+            a=(v**2-u**2)/(2*s) if s != 0 else None  # rearranges the third equation of motion; avoids dividing by zero as this would create a math error
+            t=(2*s)/(u+v)  # uses average velocity to calculate the time taken
             if a is not None:
                 print("\nRESULTS")
                 print("Acceleration:", a, "m/s^2")
@@ -114,8 +116,8 @@ def flight_Kinematics():
         v=valid_variables["v"]
         a=valid_variables["a"]
         t=valid_variables["t"]
-        u=v-(a*t)
-        s=(v*t)-(0.5*a*t**2)
+        u=v-(a*t)  # rearranges the first equation of motion to find initial velocity
+        s=(v*t)-(0.5*a*t**2)  # calculates displacement using final velocity and acceleration
         print("\nRESULTS")
         print("Initial velocity:", u, "m/s")
         print("Displacement:", s, "m")
@@ -125,8 +127,8 @@ def flight_Kinematics():
         t=valid_variables["t"]
         s=valid_variables["s"]
         if t != 0:
-            u=(2*s/t)-v
-            a=(v-u)/t
+            u=(2*s/t)-v  # rearranges the displacement equation to find initial velocity
+            a=(v-u)/t  # rearranges the first equation of motion to find acceleration
             print("\nRESULTS")
             print("Initial velocity:", u, "m/s")
             print("Acceleration:", a, "m/s^2")
@@ -138,8 +140,8 @@ def flight_Kinematics():
         t=valid_variables["t"]
         s=valid_variables["s"]
         if t != 0:
-            u=(s-(0.5*a*t**2))/t
-            v=u+(a*t)
+            u=(s-(0.5*a*t**2))/t  # rearranges the displacement equation to find initial velocity
+            v=u+(a*t)  # uses the first equation of motion to calculate final velocity
             print("\nRESULTS")
             print("Initial velocity:", u, "m/s")
             print("Final velocity:", v, "m/s")
@@ -151,8 +153,8 @@ def flight_Kinematics():
         t=valid_variables["t"]
         s=valid_variables["s"]
         if t != 0:
-            a=(2*(s-(u*t)))/(t**2)
-            v=u+(a*t)
+            a=(2*(s-(u*t)))/(t**2)  # rearranges the displacement equation to find acceleration
+            v=u+(a*t)  # uses the first equation of motion to calculate final velocity
             print("\nRESULTS")
             print("Acceleration:", a, "m/s^2")
             print("Final velocity:", v, "m/s")
@@ -163,10 +165,10 @@ def flight_Kinematics():
         u=valid_variables["u"]
         a=valid_variables["a"]
         s=valid_variables["s"]
-        v_squared=u**2+(2*a*s)
+        v_squared=u**2+(2*a*s)  # calculates final velocity squared before taking the square root
         if v_squared >= 0 and a != 0:
-            v=math.sqrt(v_squared)
-            t=(v-u)/a
+            v=math.sqrt(v_squared)  # takes the positive square root to find final velocity
+            t=(v-u)/a  # rearranges the first equation of motion to find time
             print("\nRESULTS")
             print("Final velocity:", v, "m/s")
             print("Time:", t, "seconds")
@@ -177,10 +179,10 @@ def flight_Kinematics():
         v=valid_variables["v"]
         a=valid_variables["a"]
         s=valid_variables["s"]
-        u_squared=v**2-(2*a*s)
+        u_squared=v**2-(2*a*s)  # calculates initial velocity squared before taking the square root
         if u_squared >= 0 and a != 0:
-            u=math.sqrt(u_squared)
-            t=(v-u)/a
+            u=math.sqrt(u_squared)  # takes the positive square root to find initial velocity
+            t=(v-u)/a  # rearranges the first equation of motion to find time
             print("\nRESULTS")
             print("Initial velocity:", u, "m/s")
             print("Time:", t, "seconds")
@@ -189,10 +191,11 @@ def flight_Kinematics():
     else:
         print("This combination is not currently supported")
 
+# calculates projectile motion values using two known variables and assuming launch and landing are at the same height
 def projectile_Motion():
     print("\nProjectile motion selected")
     print("\n1. Initial velocity (u)\n2. Launch angle (theta)\n3. Flight time (T)\n4. Maximum height (H)\n5. Horizontal range (s)")
-    valid_variables={}
+    valid_variables={}  # stores the variables entered by the user
     running=True
     while running:
         choice=str.lower(input("Please select a known variable: "))
@@ -227,15 +230,15 @@ def projectile_Motion():
     print("\nKnown variables:", valid_variables)
     print("\nCalculating missing variables...")
 
-    g=9.81
+    g=9.81  # acceleration due to gravity in m/s^2
 
     if "u" in valid_variables and "theta" in valid_variables:
         u=valid_variables["u"]
-        theta=math.radians(valid_variables["theta"])
+        theta=math.radians(valid_variables["theta"])  # converts the entered angle from degrees to radians
 
-        T=(2*u*math.sin(theta))/g
-        H=(u**2*(math.sin(theta)**2))/(2*g)
-        s=(u**2*math.sin(2*theta))/g
+        T=(2*u*math.sin(theta))/g  # calculates total flight time
+        H=(u**2*(math.sin(theta)**2))/(2*g)  # calculates maximum height
+        s=(u**2*math.sin(2*theta))/g  # calculates horizontal range
 
         print("\nRESULTS")
         print("Flight time:", T, "seconds")
@@ -247,9 +250,9 @@ def projectile_Motion():
         T=valid_variables["T"]
 
         if u>0 and T>0 and (g*T)/(2*u)<=1:
-            theta=math.asin((g*T)/(2*u))
-            H=(g*T**2)/8
-            s=u*math.cos(theta)*T
+            theta=math.asin((g*T)/(2*u))  # rearranges the flight time equation to find the launch angle
+            H=(g*T**2)/8  # calculates maximum height from flight time
+            s=u*math.cos(theta)*T  # calculates horizontal range
 
             print("\nRESULTS")
             print("Launch angle:", math.degrees(theta), "degrees")
@@ -263,9 +266,9 @@ def projectile_Motion():
         H=valid_variables["H"]
 
         if u>0 and H>=0 and (2*g*H)/(u**2)<=1:
-            theta=math.asin(math.sqrt((2*g*H)/(u**2)))
-            T=(2*u*math.sin(theta))/g
-            s=(u**2*math.sin(2*theta))/g
+            theta=math.asin(math.sqrt((2*g*H)/(u**2)))  # rearranges the maximum height equation to find the launch angle
+            T=(2*u*math.sin(theta))/g  # calculates total flight time
+            s=(u**2*math.sin(2*theta))/g  # calculates horizontal range
 
             print("\nRESULTS")
             print("Launch angle:", math.degrees(theta), "degrees")
@@ -279,8 +282,8 @@ def projectile_Motion():
         s=valid_variables["s"]
 
         if u>0 and s>=0 and (g*s)/(u**2)<=1:
-            theta1=0.5*math.asin((g*s)/(u**2))
-            theta2=(math.pi/2)-theta1
+            theta1=0.5*math.asin((g*s)/(u**2))  # calculates the lower possible launch angle
+            theta2=(math.pi/2)-theta1  # calculates the higher possible launch angle
 
             T1=(2*u*math.sin(theta1))/g
             H1=(u**2*(math.sin(theta1)**2))/(2*g)
@@ -306,7 +309,7 @@ def projectile_Motion():
         T=valid_variables["T"]
 
         if 0<theta<=math.pi/2 and T>0:
-            u=(g*T)/(2*math.sin(theta))
+            u=(g*T)/(2*math.sin(theta))  # rearranges the flight time equation to find initial velocity
             H=(g*T**2)/8
             s=u*math.cos(theta)*T
 
@@ -322,7 +325,7 @@ def projectile_Motion():
         H=valid_variables["H"]
 
         if 0<theta<=math.pi/2 and H>0:
-            u=math.sqrt((2*g*H)/(math.sin(theta)**2))
+            u=math.sqrt((2*g*H)/(math.sin(theta)**2))  # rearranges the maximum height equation to find initial velocity
             T=(2*u*math.sin(theta))/g
             s=(u**2*math.sin(2*theta))/g
 
@@ -338,7 +341,7 @@ def projectile_Motion():
         s=valid_variables["s"]
 
         if 0<theta<math.pi/2 and s>0:
-            u=math.sqrt((g*s)/math.sin(2*theta))
+            u=math.sqrt((g*s)/math.sin(2*theta))  # rearranges the range equation to find initial velocity
             T=(2*u*math.sin(theta))/g
             H=(u**2*(math.sin(theta)**2))/(2*g)
 
@@ -354,9 +357,9 @@ def projectile_Motion():
         H=valid_variables["H"]
 
         if T>0 and H>=0:
-            expected_H=(g*T**2)/8
+            expected_H=(g*T**2)/8  # calculates the height that should correspond to the entered flight time
 
-            if abs(H-expected_H)<0.000001:
+            if abs(H-expected_H)<0.000001:  # allows for a very small rounding difference when checking the values
                 print("Flight time and maximum height are consistent")
                 print("Initial velocity and launch angle cannot be uniquely calculated")
                 print("Horizontal range cannot be uniquely calculated")
@@ -370,12 +373,12 @@ def projectile_Motion():
         s=valid_variables["s"]
 
         if T>0 and s>=0:
-            horizontal_velocity=s/T
-            vertical_velocity=(g*T)/2
+            horizontal_velocity=s/T  # horizontal distance divided by flight time
+            vertical_velocity=(g*T)/2  # vertical launch velocity from the total flight time
 
             u=math.sqrt(horizontal_velocity**2+vertical_velocity**2)
-            theta=math.degrees(math.atan2(vertical_velocity,horizontal_velocity))
-            H=(g*T**2)/8
+            theta=math.degrees(math.atan2(vertical_velocity,horizontal_velocity))  # converts the calculated launch angle into degrees
+            H=(g*T**2)/8  # calculates maximum height from the total flight time
 
             print("\nRESULTS")
             print("Initial velocity:", u, "m/s")
@@ -389,9 +392,9 @@ def projectile_Motion():
         s=valid_variables["s"]
 
         if H>0 and s>=0:
-            theta=math.atan2(4*H,s)
-            u=math.sqrt((2*g*H)/(math.sin(theta)**2))
-            T=(2*u*math.sin(theta))/g
+            theta=math.atan2(4*H,s)  # finds the launch angle from maximum height and horizontal range
+            u=math.sqrt((2*g*H)/(math.sin(theta)**2))  # rearranges the height equation to find initial velocity
+            T=(2*u*math.sin(theta))/g  # calculates total flight time
 
             print("\nRESULTS")
             print("Initial velocity:", u, "m/s")
@@ -401,6 +404,7 @@ def projectile_Motion():
             print("No valid solution for these values")
 
 
+# carries out the selected aerodynamic calculation using the values entered by the user
 def aerodynamic_Calculations():
     print("\nAerodynamic calculations selected")
     print("1. Air density")
@@ -426,9 +430,9 @@ def aerodynamic_Calculations():
             except ValueError:
                 print("Invalid input, please enter a number")
 
-        R=287
-        temperature=temperature+273.15
-        density=(pressure*1000)/(R*temperature)
+        R=287  # specific gas constant for dry air in J/(kg K)
+        temperature=temperature+273.15  # converts Celsius to Kelvin for the density equation
+        density=(pressure*1000)/(R*temperature)  # ideal gas equation; pressure is converted from kPa to Pa
 
         print("\nRESULTS")
         print("Air density:", density, "kg/m^3")
@@ -448,7 +452,7 @@ def aerodynamic_Calculations():
             except ValueError:
                 print("Invalid input, please enter a number")
 
-        dynamic_pressure=0.5*density*velocity**2
+        dynamic_pressure=0.5*density*velocity**2  # calculates dynamic pressure from density and velocity
 
         print("\nRESULTS")
         print("Dynamic pressure:", dynamic_pressure, "Pa")
@@ -470,8 +474,8 @@ def aerodynamic_Calculations():
             except ValueError:
                 print("Invalid input, please enter a number")
 
-        dynamic_pressure=0.5*density*velocity**2
-        lift=dynamic_pressure*area*lift_coefficient
+        dynamic_pressure=0.5*density*velocity**2  # calculates dynamic pressure from density and velocity
+        lift=dynamic_pressure*area*lift_coefficient  # lift equation using dynamic pressure, wing area and lift coefficient
 
         print("\nRESULTS")
         print("Dynamic pressure:", dynamic_pressure, "Pa")
@@ -494,8 +498,8 @@ def aerodynamic_Calculations():
             except ValueError:
                 print("Invalid input, please enter a number")
 
-        dynamic_pressure=0.5*density*velocity**2
-        drag=dynamic_pressure*area*drag_coefficient
+        dynamic_pressure=0.5*density*velocity**2  # calculates dynamic pressure from density and velocity
+        drag=dynamic_pressure*area*drag_coefficient  # drag equation using dynamic pressure, area and drag coefficient
 
         print("\nRESULTS")
         print("Dynamic pressure:", dynamic_pressure, "Pa")
@@ -518,8 +522,8 @@ def aerodynamic_Calculations():
             except ValueError:
                 print("Invalid input, please enter a number")
 
-        dynamic_pressure=0.5*density*velocity**2
-        drag_coefficient=drag/(dynamic_pressure*area)
+        dynamic_pressure=0.5*density*velocity**2  # calculates dynamic pressure from density and velocity
+        drag_coefficient=drag/(dynamic_pressure*area)  # rearranges the drag equation to find the drag coefficient
 
         print("\nRESULTS")
         print("Dynamic pressure:", dynamic_pressure, "Pa")
@@ -529,10 +533,11 @@ def aerodynamic_Calculations():
         print("Invalid option, please try again")
 
 
+# calculates and compares the flight time, maximum height and range of two projectiles
 def compare_Flight_Calculations():
     print("\nCompare flight calculations")
 
-    flights={}
+    flights={}  # stores the calculated values for both flights
 
     for flight in ["Flight 1","Flight 2"]:
         print("\n", flight)
@@ -549,13 +554,13 @@ def compare_Flight_Calculations():
             except ValueError:
                 print("Invalid input, please enter a number")
 
-        theta=math.radians(theta)
+        theta=math.radians(theta)  # converts the entered angle from degrees to radians
 
-        T=(2*u*math.sin(theta))/9.81
-        H=(u**2*(math.sin(theta)**2))/(2*9.81)
-        s=(u**2*math.sin(2*theta))/9.81
+        T=(2*u*math.sin(theta))/9.81  # calculates total flight time
+        H=(u**2*(math.sin(theta)**2))/(2*9.81)  # calculates maximum height
+        s=(u**2*math.sin(2*theta))/9.81  # calculates horizontal range
 
-        flights[flight]={"u":u,"T":T,"H":H,"s":s}
+        flights[flight]={"u":u,"T":T,"H":H,"s":s}  # saves the results so the two flights can be compared
 
     print("\nFLIGHT COMPARISON")
 
